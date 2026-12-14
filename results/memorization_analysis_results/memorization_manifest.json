@@ -1,0 +1,27 @@
+{
+  "candidate_sha256": "0e80721f57ea3d323a7d7c55e09b1f8bd79238a6622825be36d68aa340cc1ea5",
+  "dataset": "/kaggle/input/datasets/mat748/medgen-ai-dermamnist-64/data/raw/dermamnist_64.npz",
+  "reference_train_count": 7007,
+  "reference_df_count": 80,
+  "group_sizes": {
+    "classical": 80,
+    "cvae": 80,
+    "cgan": 80,
+    "real_validation_df": 12
+  },
+  "feature_checkpoint": "cnn_best.pth",
+  "feature_checkpoint_epoch": 3,
+  "pixel_metric": "exhaustive nearest RMSE, normalized 0-1",
+  "feature_metric": "exhaustive nearest cosine distance, L2-normalized pooled CNN features",
+  "ssim_metric": "maximum over union of top-k pixel and feature neighbors per pool",
+  "top_k": 10,
+  "test_loaded": false,
+  "limitations": [
+    "No clinical or privacy guarantee; only a similarity audit of selected candidates.",
+    "SSIM is shortlist-based, not an exhaustive maximum.",
+    "Validation DF control is small; official splits may overlap at lesion level.",
+    "Fixed historical CNN embedding may encode training-set and classification bias.",
+    "Pixel similarity is sensitive to geometric transforms.",
+    "Real-image comparison grids should remain private unless redistribution is permitted."
+  ]
+}

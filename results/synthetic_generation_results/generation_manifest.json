@@ -1,0 +1,91 @@
+{
+  "seed": 42,
+  "dataset_file": "dermamnist_64.npz",
+  "image_shape": [
+    64,
+    64,
+    3
+  ],
+  "dtype": "uint8",
+  "class_names_short": [
+    "AKIEC",
+    "BCC",
+    "BKL",
+    "DF",
+    "MEL",
+    "NV",
+    "VASC"
+  ],
+  "target_class": 3,
+  "augmentation_ratio": 1.0,
+  "real_training_count": 7007,
+  "real_df_count": 80,
+  "added_per_method": 80,
+  "augmented_training_count": 7087,
+  "train_class_counts": [
+    228,
+    359,
+    769,
+    80,
+    779,
+    4693,
+    99
+  ],
+  "cvae": {
+    "epoch": 24,
+    "latent_dim": 128,
+    "num_classes": 7,
+    "file": "cvae_best.pth",
+    "key": "model_state_dict"
+  },
+  "cgan": {
+    "epoch": 50,
+    "latent_dim": 128,
+    "num_classes": 7,
+    "file": "cgan_v2.1_final.pth",
+    "key": "generator_state_dict"
+  },
+  "candidate_latent_seed": 44,
+  "classical_seed": 43,
+  "conditioning_probe_seed": 45,
+  "basic_quality_checks": [
+    {
+      "group": "E2_classical",
+      "count": 80,
+      "exact_train_matches": 0,
+      "within_batch_duplicate_excess": 0,
+      "constant_images": 0,
+      "mean_intensity_0_1": 0.6594389081001282,
+      "mean_spatial_std_0_1": 0.0777386873960495,
+      "mean_across_sample_pixel_std_0_1": 0.10675603896379471,
+      "basic_checks_pass": true
+    },
+    {
+      "group": "E3_cvae",
+      "count": 80,
+      "exact_train_matches": 0,
+      "within_batch_duplicate_excess": 0,
+      "constant_images": 0,
+      "mean_intensity_0_1": 0.6436794400215149,
+      "mean_spatial_std_0_1": 0.08114505559206009,
+      "mean_across_sample_pixel_std_0_1": 0.09397884458303452,
+      "basic_checks_pass": true
+    },
+    {
+      "group": "E4_cgan",
+      "count": 80,
+      "exact_train_matches": 0,
+      "within_batch_duplicate_excess": 0,
+      "constant_images": 0,
+      "mean_intensity_0_1": 0.6804056763648987,
+      "mean_spatial_std_0_1": 0.09225800633430481,
+      "mean_across_sample_pixel_std_0_1": 0.10872695595026016,
+      "basic_checks_pass": true
+    }
+  ],
+  "visual_review": "pending",
+  "candidate_file": "augmentation_candidates.npz",
+  "candidate_sha256": "0e80721f57ea3d323a7d7c55e09b1f8bd79238a6622825be36d68aa340cc1ea5",
+  "validation_and_test_loaded": false,
+  "notes": "Candidate additions only. Synthetic labels denote requested conditions. Review before classifier evaluation."
+}

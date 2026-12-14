@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "latent_seed": 46,
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "optimizer": "Adam",
+  "loss": "unweighted CrossEntropyLoss",
+  "selection": "highest real validation macro F1; earliest epoch on tie",
+  "training_images": "synthetic only",
+  "experiments": {
+    "E5": "CVAE synthetic only",
+    "E6": "cGAN V2.1 synthetic only"
+  },
+  "class_counts": [
+    228,
+    359,
+    769,
+    80,
+    779,
+    4693,
+    99
+  ],
+  "cvae": {
+    "epoch": 24,
+    "latent_dim": 128,
+    "num_classes": 7,
+    "file": "cvae_best.pth",
+    "key": "model_state_dict"
+  },
+  "cgan": {
+    "epoch": 50,
+    "latent_dim": 128,
+    "num_classes": 7,
+    "file": "cgan_v2.1_final.pth",
+    "key": "generator_state_dict"
+  },
+  "real_validation_count": 1003,
+  "real_test_count": 2005,
+  "e1_reference": {
+    "accuracy": 0.7391521197007481,
+    "balanced_accuracy": 0.5074188423600688,
+    "macro_f1": 0.4795391517850997,
+    "df_recall": 0.0,
+    "df_f1": 0.0
+  },
+  "e1_reference_source": "notebook 06 test_comparison.csv",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda:0",
+  "limitations": [
+    "single seed",
+    "synthetic requested labels not verified",
+    "real validation used for checkpoint selection",
+    "real test already evaluated in E1-E4; exploratory comparison",
+    "possible lesion-level overlap in official splits"
+  ]
+}

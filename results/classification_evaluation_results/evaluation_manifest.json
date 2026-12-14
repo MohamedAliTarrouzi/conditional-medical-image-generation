@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "optimizer": "Adam",
+  "loss": "unweighted CrossEntropyLoss",
+  "selection": "highest validation macro F1; earliest epoch on tie",
+  "experiments": {
+    "E1": "Real only",
+    "E2": "Real + classical DF",
+    "E3": "Real + CVAE DF",
+    "E4": "Real + cGAN DF"
+  },
+  "historical_baseline": "E1_original; separate reference",
+  "real_train_count": 7007,
+  "validation_count": 1003,
+  "test_count": 2005,
+  "df_added_per_augmented_arm": 80,
+  "candidate_sha256": "0e80721f57ea3d323a7d7c55e09b1f8bd79238a6622825be36d68aa340cc1ea5",
+  "dataset_path": "/kaggle/input/datasets/mat748/medgen-ai-dermamnist-64/data/raw/dermamnist_64.npz",
+  "torch_version": "2.11.0+cu130",
+  "device": "cuda:0",
+  "limitations": [
+    "single seed",
+    "possible lesion-level overlap in official splits",
+    "synthetic labels are requested conditions, not verified pathology",
+    "augmented arms have slightly more batches than E1",
+    "exact reproducibility across environments not guaranteed"
+  ]
+}

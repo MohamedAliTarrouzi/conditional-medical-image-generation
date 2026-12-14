@@ -1,0 +1,3 @@
+experiment,split,selected_epoch,loss,accuracy,balanced_accuracy,macro_f1,df_precision,df_recall,df_f1,df_support,df_predicted,df_true_positive,delta_accuracy_pp_vs_E1,delta_balanced_accuracy_pp_vs_E1,delta_macro_f1_pp_vs_E1,delta_df_recall_pp_vs_E1,delta_df_f1_pp_vs_E1
+E5,test,9,2.0023642369933854,0.6274314214463841,0.32611816399029003,0.22938647587900057,0.0,0.0,0.0,23,0,0,-11.172069825436404,-18.13006783697788,-25.015267590609913,0.0,0.0
+E6,test,3,2.1226749540267145,0.5780548628428928,0.26205621039340604,0.21632381520232924,0.0,0.0,0.0,23,0,0,-16.109725685785538,-24.53626319666628,-26.321533658277048,0.0,0.0

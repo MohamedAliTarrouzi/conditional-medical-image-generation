@@ -1,0 +1,4 @@
+group,count,exact_train_matches,within_batch_duplicate_excess,constant_images,mean_intensity_0_1,mean_spatial_std_0_1,mean_across_sample_pixel_std_0_1,basic_checks_pass
+E2_classical,80,0,0,0,0.6594389081001282,0.0777386873960495,0.10675603896379471,True
+E3_cvae,80,0,0,0,0.6436794400215149,0.08114505559206009,0.09397884458303452,True
+E4_cgan,80,0,0,0,0.6804056763648987,0.09225800633430481,0.10872695595026016,True
