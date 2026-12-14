@@ -108,21 +108,3 @@ class CVAE(nn.Module):
         reconstruction = self.decode(z, labels)
 
         return reconstruction, mu, logvar
-
-
-model = CVAE(
-    latent_dim=LATENT_DIM,
-    num_classes=NUM_CLASSES
-).to(device)
-
-optimizer = torch.optim.Adam(
-    model.parameters(),
-    lr=LEARNING_RATE
-)
-
-print(model)
-
-print(
-    "Trainable parameters:",
-    sum(p.numel() for p in model.parameters() if p.requires_grad)
-)

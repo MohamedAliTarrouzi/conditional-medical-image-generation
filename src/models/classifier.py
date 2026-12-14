@@ -31,15 +31,3 @@ class BaselineCNN(nn.Module):
     def forward(self, x):
         x = self.features(x)
         return self.classifier(x)
-
-
-model = BaselineCNN(NUM_CLASSES).to(device)
-
-criterion = nn.CrossEntropyLoss()
-
-optimizer = torch.optim.Adam(
-    model.parameters(), lr=LEARNING_RATE
-)
-
-print(model)
-print("Parameters:", sum(p.numel() for p in model.parameters()))
