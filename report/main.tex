@@ -1,0 +1,1040 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ==========================================
+% PACKAGES
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{emsiGreen}{HTML}{006B45}
+\definecolor{navyBlue}{HTML}{17365D}
+\definecolor{subtitleGray}{HTML}{46566A}
+
+% ==========================================
+% MISE EN PAGE
+% ==========================================
+\geometry{
+    top=2cm,
+    bottom=2cm,
+    left=2.2cm,
+    right=2.2cm
+}
+
+\definecolor{primary}{HTML}{173B57}
+\definecolor{secondary}{HTML}{167D8D}
+\definecolor{lightblue}{HTML}{EDF5F8}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary,
+    citecolor=primary
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\setlist{nosep}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+% Informations à compléter
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+% Insertion sécurisée des figures
+\newcommand{\resultfigure}[3]{
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{#1}{
+            \includegraphics[
+                width=0.90\textwidth,
+                height=#2,
+                keepaspectratio
+            ]{#1}
+        }{
+            \fbox{
+                \parbox[c][#2][c]{0.85\textwidth}{
+                    \centering
+                    Figure à insérer\\
+                    \texttt{\detokenize{#1}}
+                }
+            }
+        }
+        \caption{#3}
+    \end{figure}
+}
+
+\begin{document}
+
+% ==========================================
+% PAGE DE GARDE
+% ==========================================
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+
+    % Logo EMSI -- Honoris United Universities
+    \includegraphics[width=12cm,trim=10 215 10 218,clip]{figures/logo.png}
+
+    \vspace{2cm}
+
+    % Titre du module
+    {\LARGE\bfseries\color{emsiGreen}
+    Projet Intelligence Artificielle Générative Visuelle
+    \par}
+
+    \vspace{1.4cm}
+
+    % Ligne horizontale supérieure
+    {\color{navyBlue}\rule{\textwidth}{0.8pt}}
+
+    \vspace{1.2cm}
+
+    % Nom du projet
+    {\Huge\bfseries\color{navyBlue}
+    MEDGEN AI
+    \par}
+
+    \vspace{0.4cm}
+
+    % Sous-titre du projet
+    {\LARGE\bfseries\color{subtitleGray}
+    Génération conditionnelle d'images médicales
+    synthétiques
+    \par}
+
+    \vspace{0.4cm}
+
+    {\large\color{subtitleGray}
+    Application à l'amélioration de la classification
+    des lésions cutanées
+    \par}
+
+    \vspace{1.2cm}
+
+    % Ligne horizontale inférieure
+    {\color{navyBlue}\rule{\textwidth}{0.8pt}}
+
+    \vspace{1.8cm}
+
+    % Filière et spécialité
+    {\large\bfseries\color{navyBlue}
+    Filière : Ingénierie Informatique et Réseaux
+    \par}
+
+    \vspace{0.3cm}
+
+    {\large\color{subtitleGray}
+    Spécialité : Intelligence Artificielle
+    et Sciences des Données
+    \par}
+
+    \vfill
+
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedright
+        \textbf{\large Réalisé par les étudiants :}\\[0.3cm]
+        Aya Abdeddaim\\[0.2cm]
+        Mohamed Ali Tarrouzi
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedleft
+        \textbf{\large Encadré par :}\\[0.3cm]
+        Pr. Mohamed El Hassouni
+    \end{minipage}
+
+    \vfill
+
+    {\large\textbf{Année universitaire : 2026--2027}}
+
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ==========================================
+% PAGE 2 : INTRODUCTION
+% ==========================================
+
+\section*{Résumé}
+
+Ce projet étudie l'utilisation de modèles génératifs
+pour produire des images médicales synthétiques
+représentant différentes catégories de lésions cutanées.
+L'objectif principal est d'analyser si ces images peuvent
+contribuer à améliorer les performances d'un système
+de classification, notamment pour les classes
+sous-représentées.
+
+Deux architectures génératives conditionnelles sont
+étudiées : le Conditional Variational Autoencoder
+(CVAE) et le Conditional Generative Adversarial Network
+(cGAN). Les modèles sont entraînés sur le jeu de données
+DermaMNIST dans un environnement Kaggle.
+
+Les images générées sont ensuite utilisées dans des
+expériences de classification, de mémorisation et
+d'évaluation de leur utilité. Une application interactive
+permet également de présenter le fonctionnement
+des modèles.
+
+Sur le jeu de test réel, l'ajout de 80 images synthétiques
+de dermatofibrome fait passer le rappel de cette classe
+de 0\,\% à 17,39\,\% avec le CVAE et à 4,35\,\% avec le cGAN,
+mais le Macro-F1 et la balanced accuracy diminuent. L'augmentation
+classique obtient les meilleurs résultats globaux
+(Macro-F1 de 52,93\,\%, rappel de 21,74\,\%).
+
+\textbf{Mots-clés :} intelligence artificielle générative,
+dermoscopie, CVAE, cGAN, CNN, données synthétiques,
+augmentation de données.
+
+\section{Introduction}
+
+L'intelligence artificielle occupe une place importante
+dans l'analyse des images médicales. Les réseaux de
+neurones peuvent apprendre à reconnaître des motifs
+visuels associés à différentes pathologies.
+
+Cependant, leur efficacité dépend fortement de la
+quantité, de la diversité et de la qualité des données
+d'entraînement. Dans le domaine médical, certaines
+pathologies sont moins représentées que d'autres.
+
+Ce déséquilibre peut conduire un classifieur à favoriser
+les catégories majoritaires et à moins bien reconnaître
+les catégories rares.
+
+Les modèles génératifs constituent une piste pour
+répondre à cette difficulté. Ils permettent de produire
+de nouvelles images artificielles à partir des
+caractéristiques apprises pendant l'entraînement.
+
+\subsection{Problématique}
+
+La question principale de ce projet est la suivante :
+
+\begin{center}
+\fcolorbox{primary}{lightblue}{
+    \parbox{0.90\textwidth}{
+        \centering
+        \textbf{Les images médicales synthétiques générées
+        de manière conditionnelle permettent-elles
+        d'améliorer la classification des lésions rares
+        sans simplement reproduire les données
+        d'entraînement ?}
+    }
+}
+\end{center}
+
+\subsection{Objectifs}
+
+\begin{itemize}
+    \item Entraîner deux modèles génératifs conditionnels.
+    \item Comparer la qualité et la diversité des images.
+    \item Évaluer l'utilité des données synthétiques.
+    \item Mesurer les performances sur les classes rares.
+    \item Étudier le risque de mémorisation.
+    \item Proposer une démonstration interactive.
+\end{itemize}
+
+
+% ==========================================
+% PAGE 3 : DATASET ET MÉTHODOLOGIE
+% ==========================================
+
+\section{Jeu de données et méthodologie}
+
+\subsection{Présentation de DermaMNIST}
+
+DermaMNIST appartient à la collection MedMNIST
+\cite{medmnist}. Il est constitué d'images
+dermoscopiques issues du jeu de données HAM10000
+\cite{ham10000}.
+
+Il contient 10\,015 images réparties en sept catégories
+de lésions cutanées. Le découpage officiel est utilisé
+afin de séparer l'apprentissage, la validation et
+l'évaluation finale.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{c l X r}
+        \toprule
+        \textbf{ID} & \textbf{Code} & \textbf{Catégorie} & \textbf{Entraînement}\\
+        \midrule
+        0 & akiec & Kératoses actiniques et carcinomes
+        intraépithéliaux & 228\\
+        1 & bcc & Carcinome basocellulaire & 359\\
+        2 & bkl & Lésions kératosiques bénignes & 769\\
+        3 & df & Dermatofibrome & 80\\
+        4 & mel & Mélanome & 779\\
+        5 & nv & Nævus mélanocytaire & 4\,693\\
+        6 & vasc & Lésions vasculaires & 99\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Les sept classes de DermaMNIST et leur effectif d'entraînement.}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Sous-ensemble} & \textbf{Nombre d'images}\\
+        \midrule
+        Entraînement & 7\,007\\
+        Validation & 1\,003\\
+        Test & 2\,005\\
+        \bottomrule
+    \end{tabular}
+    \caption{Découpage officiel de DermaMNIST.}
+\end{table}
+
+Le dermatofibrome (DF) est la classe la plus rare :
+80 images d'entraînement, soit 1,14\,\% du total,
+12 en validation et 23 en test. C'est la classe ciblée
+par l'augmentation.
+
+\subsection{Préparation des données}
+
+Les images sont converties en tenseurs et normalisées
+selon les besoins de chaque architecture.
+La résolution utilisée est de 64 $\times$ 64 pixels, en RGB.
+Les valeurs sont ramenées à $[0,1]$ pour le CVAE et le CNN,
+et à $[-1,1]$ pour le cGAN.
+
+Les étiquettes sont conservées pour permettre la
+génération conditionnelle. Les modèles génératifs
+apprennent uniquement à partir des données
+d'entraînement, avec un échantillonnage pondéré par
+l'inverse de la racine carrée de la fréquence des classes.
+Le jeu de validation sert à sélectionner les époques
+du CVAE et des classifieurs. Le jeu de test réel reste indépendant
+des opérations de génération et d'augmentation.
+
+\subsection{Méthodologie générale}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.45cm,
+        block/.style={
+            draw=primary,
+            fill=lightblue,
+            rounded corners=3pt,
+            minimum width=8cm,
+            minimum height=0.65cm,
+            align=center,
+            font=\small
+        },
+        arrow/.style={-{Stealth},thick,color=primary}
+    ]
+
+        \node[block] (data) {DermaMNIST};
+        \node[block,below=of data] (prep)
+            {Préparation des données};
+        \node[block,below=of prep] (gen)
+            {Entraînement CVAE et cGAN};
+        \node[block,below=of gen] (syn)
+            {Génération synthétique et augmentation classique};
+        \node[block,below=of syn] (cnn)
+            {Classification CNN};
+        \node[block,below=of cnn] (eval)
+            {Évaluation, mémorisation et TSTR};
+        \node[block,below=of eval] (demo)
+            {Démonstration interactive};
+
+        \draw[arrow] (data) -- (prep);
+        \draw[arrow] (prep) -- (gen);
+        \draw[arrow] (gen) -- (syn);
+        \draw[arrow] (syn) -- (cnn);
+        \draw[arrow] (cnn) -- (eval);
+        \draw[arrow] (eval) -- (demo);
+
+    \end{tikzpicture}
+    \caption{Pipeline général du projet MedGen AI.}
+\end{figure}
+
+
+% ==========================================
+% PAGE 4 : MODÈLES GÉNÉRATIFS
+% ==========================================
+
+\section{Architectures génératives}
+
+\subsection{Conditional Variational Autoencoder}
+
+Le CVAE est une extension conditionnelle du VAE
+\cite{vae,cvae}. Son objectif est d'apprendre une
+représentation probabiliste des images dans un espace
+latent.
+
+Il est constitué de deux composants principaux :
+
+\begin{itemize}
+    \item \textbf{Encodeur :} transforme une image et
+    son étiquette en paramètres d'une distribution
+    latente.
+    \item \textbf{Décodeur :} reconstruit ou génère
+    une image à partir d'un vecteur latent et d'une
+    classe cible.
+\end{itemize}
+
+La génération repose sur la reparamétrisation :
+
+\[
+z = \mu + \sigma \odot \epsilon,
+\qquad \epsilon \sim \mathcal{N}(0,I)
+\]
+
+La fonction de coût générale combine deux termes :
+
+\[
+\mathcal{L}_{CVAE}
+=
+\mathcal{L}_{reconstruction}
++
+\beta D_{KL}
+\]
+
+Le premier terme mesure la différence entre l'image
+originale et sa reconstruction. Le second régularise
+l'espace latent afin de faciliter l'échantillonnage.
+Dans ce projet, la reconstruction est mesurée par
+l'erreur quadratique (MSE) et $\beta = 1$. L'époque 24
+sur 30 a été retenue d'après la validation.
+
+Le CVAE présente généralement un entraînement
+relativement stable, mais peut produire des images
+plus lisses lorsque les détails fins sont difficiles
+à reconstruire.
+
+\subsection{Conditional Generative Adversarial Network}
+
+Le cGAN est une extension conditionnelle du GAN
+\cite{gan,cgan}. Il repose sur une compétition entre
+deux réseaux de neurones :
+
+\begin{itemize}
+    \item \textbf{Générateur :} produit une image
+    synthétique à partir d'un bruit aléatoire et
+    d'une étiquette.
+    \item \textbf{Discriminateur :} distingue les
+    images réelles des images générées en tenant
+    compte de la classe.
+\end{itemize}
+
+L'objectif adversarial classique s'écrit :
+
+\[
+\min_G \max_D
+\left[
+\mathbb{E}_{x,y}\log D(x,y)
++
+\mathbb{E}_{z,y}\log(1-D(G(z,y),y))
+\right]
+\]
+
+Cette expression présente le principe général du cGAN.
+L'implémentation est un DCGAN conditionnel entraîné avec
+une entropie croisée binaire sur les logits
+(\texttt{BCEWithLogitsLoss}). L'étiquette, encodée en
+\textit{one-hot}, est fournie aux deux réseaux.
+
+Le cGAN peut produire des images visuellement
+détaillées, mais son entraînement est plus sensible
+aux hyperparamètres et au risque de manque de diversité.
+
+\subsection{Stabilisation du cGAN}
+
+Le premier entraînement du cGAN (V1) a échoué :
+le discriminateur séparait parfaitement les images réelles
+et générées, et le générateur ne produisait que du bruit.
+La correction a consisté à geler les paramètres du
+discriminateur pendant la mise à jour du générateur,
+tout en le laissant en mode entraînement.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lccccl}
+        \toprule
+        \textbf{Version} & \textbf{Époques}
+        & \textbf{Perte D} & \textbf{D(réel)}
+        & \textbf{D(généré)} & \textbf{Bilan}\\
+        \midrule
+        V1 & 50 & $\approx 0$ & $\approx$ 100\,\% & $\approx$ 0\,\% & Échec, exclu\\
+        V2 & 10 & 0,6283 & 56,90\,\% & 43,18\,\% & Diagnostic\\
+        V2.1 & 50 & 0,6163 & 56,28\,\% & 43,64\,\% & Version retenue\\
+        \bottomrule
+    \end{tabular}
+    \caption{Évolution des entraînements du cGAN (dernière époque).}
+\end{table}
+
+L'amélioration est cohérente avec cette correction,
+sans prouver qu'elle en est la seule cause.
+
+\subsection{Comparaison théorique}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{l X X}
+        \toprule
+        \textbf{Critère} & \textbf{CVAE} & \textbf{cGAN}\\
+        \midrule
+        Architecture & Encodeur et décodeur
+        & Générateur et discriminateur\\
+        Apprentissage & Reconstruction probabiliste
+        & Compétition adversariale\\
+        Stabilité & Généralement plus stable
+        & Plus sensible aux réglages\\
+        Risque principal & Images trop lisses
+        & Effondrement de modes\\
+        Conditionnement & Étiquette de classe
+        & Étiquette de classe\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Comparaison des deux approches génératives.}
+\end{table}
+
+
+% ==========================================
+% PAGE 5 : CLASSIFICATION ET AUGMENTATION
+% ==========================================
+
+\section{Génération synthétique et classification}
+
+\subsection{Génération conditionnelle}
+
+Contrairement à un modèle génératif non conditionnel,
+les architectures étudiées permettent de choisir
+la catégorie de l'image à produire.
+
+Pour une classe donnée $y$, une image synthétique
+est obtenue à partir d'un vecteur latent $z$ :
+
+\[
+\hat{x}=G(z,y)
+\]
+
+Dans le cas du CVAE, $G$ désigne ici le décodeur.
+Dans le cas du cGAN, il désigne le générateur.
+
+Cette propriété permet de cibler les classes
+sous-représentées plutôt que de générer des images
+sans contrôler leur catégorie.
+
+\subsection{Classifieur CNN}
+
+Un Convolutional Neural Network (CNN) est utilisé
+pour mesurer l'utilité des images synthétiques.
+
+Les couches de convolution extraient progressivement
+des caractéristiques telles que les contours,
+les textures et les motifs visuels. Les couches
+finales produisent une prédiction parmi les sept
+classes de DermaMNIST. Le réseau comporte quatre blocs
+convolutifs, un \textit{global average pooling} et un
+\textit{dropout} de 0,3.
+
+La fonction de perte de classification usuelle est
+l'entropie croisée :
+
+\[
+\mathcal{L}_{CE}
+=
+-\sum_{k=1}^{7}y_k\log(\hat{y}_k)
+\]
+
+où $y_k$ représente la classe réelle et $\hat{y}_k$
+la probabilité prédite pour la classe $k$.
+
+\subsection{Hyperparamètres}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+        & \textbf{CNN} & \textbf{CVAE} & \textbf{cGAN V2.1}\\
+        \midrule
+        Époques & 10 & 30 & 50\\
+        Taille de lot & 64 & 64 & 64\\
+        Taux d'apprentissage & 0,001 & 0,001 & 0,0002\\
+        Dimension latente & -- & 128 & 128\\
+        Optimiseur & Adam & Adam & Adam (0,5 ; 0,999)\\
+        Graine & 42 & 42 & 42\\
+        \bottomrule
+    \end{tabular}
+    \caption{Hyperparamètres d'entraînement.}
+\end{table}
+
+\subsection{Protocole expérimental}
+
+Afin d'isoler l'effet de l'augmentation synthétique,
+plusieurs configurations sont comparées :
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Expérience} & \textbf{Données d'entraînement du CNN}\\
+        \midrule
+        E1 -- Baseline & 7\,007 images réelles\\
+        E2 -- Classique & Images réelles et 80 images DF obtenues
+        par symétries et petites rotations\\
+        E3 -- CVAE & Images réelles et 80 images DF
+        générées par le CVAE\\
+        E4 -- cGAN & Images réelles et 80 images DF
+        générées par le cGAN V2.1\\
+        E5 -- TSTR CVAE & 7\,007 images synthétiques du CVAE\\
+        E6 -- TSTR cGAN & 7\,007 images synthétiques du cGAN V2.1\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Configurations expérimentales comparées.}
+\end{table}
+
+Les configurations sont évaluées sur le même jeu
+de test réel. Cette séparation est indispensable
+pour éviter une évaluation artificiellement optimiste.
+L'expérience E2 sert de témoin : elle permet de savoir si
+les images génératives apportent plus qu'une augmentation
+classique. Dans chaque cas, l'époque retenue est celle du
+meilleur Macro-F1 de validation.
+
+\subsection{Environnement technique}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Composant} & \textbf{Technologie}\\
+        \midrule
+        Entraînement & Kaggle Notebooks\\
+        Langage & Python\\
+        Deep learning & PyTorch\\
+        Jeu de données & MedMNIST / DermaMNIST\\
+        Versionnement & Git et GitHub\\
+        Interface utilisateur & React et TypeScript\\
+        API d'inférence & FastAPI\\
+        GPU utilisé & NVIDIA Tesla T4\\
+        VRAM maximale utilisée & Non mesurée\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Environnement de développement.}
+\end{table}
+
+La contrainte de ressources impose une utilisation
+maximale de 12 Go de mémoire GPU. Le pic de mémoire
+n'ayant pas été enregistré pendant l'entraînement,
+son respect reste à confirmer par une mesure.
+
+
+% ==========================================
+% PAGE 6 : RÉSULTATS
+% ==========================================
+
+\section{Résultats expérimentaux}
+
+\subsection{Évaluation visuelle}
+
+La comparaison visuelle permet d'étudier la netteté,
+la diversité, les textures et la cohérence des images
+avec leur classe cible.
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \IfFileExists{figures/cvae_generated_samples.png}{
+            \includegraphics[
+                width=\linewidth,
+                height=8.5cm,
+                keepaspectratio
+            ]{figures/cvae_generated_samples.png}
+        }{
+            \fbox{\parbox[c][3cm][c]{0.85\linewidth}{
+                \centering Images CVAE
+            }}
+        }
+        \caption*{(a) Images générées par le CVAE}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \IfFileExists{figures/cgan_generated_samples.png}{
+            \includegraphics[
+                width=\linewidth,
+                height=8.5cm,
+                keepaspectratio
+            ]{figures/cgan_generated_samples.png}
+        }{
+            \fbox{\parbox[c][3cm][c]{0.85\linewidth}{
+                \centering Images cGAN
+            }}
+        }
+        \caption*{(b) Images générées par le cGAN}
+    \end{minipage}
+
+    \caption{Comparaison des images synthétiques.}
+\end{figure}
+
+\textbf{Observation :}
+les images du CVAE sont lisses et floues, avec une lésion
+généralement bien délimitée mais peu de texture. Celles du
+cGAN sont plus texturées, mais présentent des artefacts en
+damier. À bruit identique, les images du cGAN se
+ressemblent d'une classe à l'autre.
+
+La sensibilité au conditionnement a été mesurée en gardant
+le même vecteur latent et en changeant la classe. L'écart
+absolu moyen par rapport à DF n'est que de 1,77\,\% pour
+le CVAE et de 6,80\,\% pour le cGAN. L'étiquette demandée
+influence donc peu l'image, et ces valeurs ne prouvent pas
+la fidélité médicale à la classe.
+
+\subsection{Métriques de classification}
+
+L'accuracy mesure la proportion totale de prédictions
+correctes. Le rappel mesure la capacité du classifieur
+à retrouver les exemples d'une classe.
+
+\[
+Accuracy=\frac{\text{Prédictions correctes}}
+{\text{Nombre total de prédictions}}
+\]
+
+\[
+Recall=\frac{TP}{TP+FN}
+\qquad
+F_1=\frac{2PR}{P+R}
+\]
+
+Le Macro-F1 correspond à la moyenne des scores F1
+calculés indépendamment pour chaque classe. Il est
+particulièrement utile lorsque les données sont
+déséquilibrées.
+
+\subsection{Comparaison quantitative}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{X c c c}
+        \toprule
+        \textbf{Configuration}
+        & \textbf{Accuracy}
+        & \textbf{Macro-F1}
+        & \textbf{Balanced Acc.}\\
+        \midrule
+        E1 -- Réel uniquement & 73,92\,\% & 47,95\,\% & 50,74\,\%\\
+        E2 -- Réel + classique & \textbf{75,06\,\%} & \textbf{52,93\,\%} & \textbf{51,76\,\%}\\
+        E3 -- Réel + CVAE & 73,17\,\% & 47,47\,\% & 45,40\,\%\\
+        E4 -- Réel + cGAN & 73,77\,\% & 45,66\,\% & 46,11\,\%\\
+        \bottomrule
+    \end{tabularx}
+    \caption{Performances sur le jeu de test réel.}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Métrique}
+        & \textbf{E1 Réel}
+        & \textbf{E2 Classique}
+        & \textbf{E3 CVAE}
+        & \textbf{E4 cGAN}\\
+        \midrule
+        Rappel DF & 0\,\% & \textbf{21,74\,\%} & 17,39\,\% & 4,35\,\%\\
+        DF correctement détectés (sur 23) & 0 & \textbf{5} & 4 & 1\\
+        Précision DF & 0\,\% & \textbf{20,00\,\%} & 16,67\,\% & 5,00\,\%\\
+        F1 DF & 0\,\% & \textbf{20,83\,\%} & 17,02\,\% & 4,65\,\%\\
+        \midrule
+        Rappel vasc (classe non augmentée)
+        & \textbf{72,41\,\%} & 62,07\,\% & 62,07\,\% & \textbf{72,41\,\%}\\
+        \bottomrule
+    \end{tabular}
+    \caption{Résultats sur les deux classes les plus rares (test réel).}
+\end{table}
+
+\textbf{Interprétation :}
+les images synthétiques permettent de détecter des
+dermatofibromes que la baseline ne reconnaît jamais :
+4 cas sur 23 avec le CVAE et 1 sur 23 avec le cGAN.
+Ce gain s'accompagne d'une baisse du Macro-F1
+($-0{,}48$ point pour le CVAE, $-2{,}29$ points pour le cGAN)
+et de la balanced accuracy ($-5{,}34$ et $-4{,}64$ points).
+
+L'augmentation classique reste la plus efficace : elle
+améliore les trois métriques globales, avec $+4{,}98$ points
+de Macro-F1, et détecte 5 cas sur 23. Avec 23 images DF,
+une seule détection supplémentaire modifie le rappel
+de 4,35 points ; ces écarts sont donc à interpréter
+avec prudence.
+
+Une amélioration de l'accuracy globale ne suffit pas
+à démontrer une meilleure reconnaissance des classes
+rares. Le rappel par classe doit également être étudié.
+
+
+% ==========================================
+% PAGE 7 : MÉMORISATION, TSTR ET DÉMO
+% ==========================================
+
+\section{Évaluation complémentaire}
+
+\subsection{Analyse de mémorisation}
+
+Un modèle génératif peut apprendre à reproduire
+des exemples déjà présents dans ses données
+d'entraînement au lieu de créer de nouvelles images.
+
+Pour étudier ce risque, les images synthétiques
+sont comparées à leurs plus proches voisins parmi
+les images réelles d'entraînement.
+
+La distance générale au plus proche voisin est :
+
+\[
+d_{\min}(\hat{x})=
+\min_{x_i \in D_{train}} d(\hat{x},x_i)
+\]
+
+Trois mesures sont utilisées : la RMSE entre pixels, la
+distance cosinus entre caractéristiques extraites par le CNN,
+et le SSIM maximal parmi les voisins les plus proches selon
+ces deux distances. Pour le SSIM, une valeur élevée indique
+une forte similarité. L'analyse porte sur 80 images DF par
+méthode, comparées aux 7\,007 images d'entraînement.
+Les 12 images DF réelles de validation servent de témoin.
+
+\resultfigure{figures/memorization.png}{4.3cm}{
+    Distributions des mesures de similarité entre les images
+    candidates et leurs plus proches voisins d'entraînement.
+}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Mesure} & \textbf{Classique} & \textbf{CVAE}
+        & \textbf{cGAN} & \textbf{DF réels}\\
+        \midrule
+        Copies exactes & 0 & 0 & 0 & 0\\
+        Copies par rotation ou symétrie & 0 & 0 & 0 & 0\\
+        RMSE médiane & 0,0588 & 0,0587 & 0,0801 & 0,0540\\
+        Distance cosinus médiane & 0,0024 & 0,0167 & 0,0175 & 0,0035\\
+        SSIM médian & 0,6597 & 0,7777 & 0,3650 & 0,6660\\
+        Voisin CNN de classe DF & 97,50\,\% & 7,50\,\% & 6,25\,\% & 25,00\,\%\\
+        \bottomrule
+    \end{tabular}
+    \caption{Analyse de mémorisation sur l'ensemble d'entraînement.}
+\end{table}
+
+\textbf{Résultat :}
+aucune copie exacte d'une image d'entraînement n'a été
+détectée, même après rotation ou symétrie. Le SSIM élevé
+du CVAE peut s'expliquer en partie par le flou de ses images,
+et celui, faible, du cGAN par ses artefacts. La faible part
+de voisins DF suggère une fidélité limitée à la classe
+demandée.
+
+Ces résultats constituent un indice de nouveauté, mais
+n'excluent pas l'existence de quasi-copies et ne
+garantissent pas la confidentialité des données.
+
+\subsection{Évaluation TSTR}
+
+TSTR signifie \textit{Train on Synthetic, Test on Real}.
+Cette méthode consiste à entraîner un classifieur
+uniquement sur des images synthétiques, puis à
+l'évaluer sur des images réelles.
+
+Elle permet de mesurer si les images générées
+contiennent des caractéristiques utiles pour
+reconnaître les différentes classes.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Configuration} & \textbf{Accuracy}
+        & \textbf{Macro-F1} & \textbf{Balanced Acc.}
+        & \textbf{Rappel DF}\\
+        \midrule
+        E1 -- Réel (référence) & 73,92\,\% & 47,95\,\% & 50,74\,\% & 0\,\%\\
+        E5 -- TSTR CVAE & 62,74\,\% & 22,94\,\% & 32,61\,\% & 0\,\%\\
+        E6 -- TSTR cGAN & 57,81\,\% & 21,63\,\% & 26,21\,\% & 0\,\%\\
+        \bottomrule
+    \end{tabular}
+    \caption{Résultats de l'évaluation TSTR.}
+\end{table}
+
+Les deux classifieurs entraînés uniquement sur des images
+synthétiques restent nettement en dessous de la référence
+réelle, et aucun ne prédit la classe DF. Le CVAE transfère
+mieux que le cGAN. Les images synthétiques ne peuvent donc
+pas remplacer les données réelles dans ce protocole.
+La sélection de l'époque utilise ici la validation réelle.
+
+\section{Démonstration interactive}
+
+L'architecture de démonstration associe une interface
+React développée en TypeScript à une API Python (FastAPI)
+chargée de l'inférence du CVAE et du cGAN V2.1.
+
+L'utilisateur sélectionne une classe de lésion, un modèle
+génératif, un nombre d'images (de 1 à 32) et une graine,
+puis visualise et télécharge les images synthétiques
+obtenues. Un mode comparaison lance les deux modèles avec
+les mêmes paramètres, et une page présente les résultats
+des expériences E1 à E6.
+
+\resultfigure{figures/image.png}{6.5cm}{
+    Interface de démonstration MedGen AI.
+}
+
+Cette application est destinée à un usage pédagogique
+et expérimental. Elle ne constitue pas un outil
+de diagnostic médical.
+
+
+% ==========================================
+% PAGE 8 : DISCUSSION ET CONCLUSION
+% ==========================================
+
+\section{Discussion et limites}
+
+Ce projet permet d'étudier l'intérêt de l'intelligence
+artificielle générative dans un contexte de
+classification médicale déséquilibrée.
+
+Les deux architectures présentent des compromis
+différents entre stabilité de l'entraînement,
+qualité visuelle et diversité des images.
+
+Toutefois, une image visuellement réaliste ne
+contient pas nécessairement des caractéristiques
+médicales fiables. L'évaluation quantitative est
+donc essentielle pour déterminer son utilité.
+
+Les principales limites du projet sont :
+
+\begin{itemize}
+    \item Le déséquilibre initial des classes.
+    \item La résolution limitée des images.
+    \item Les contraintes de calcul et de mémoire GPU.
+        \item Une seule graine aléatoire et seulement
+    23 images DF dans le jeu de test.
+    \item La présence possible d'images d'une même lésion
+    dans plusieurs sous-ensembles du découpage officiel.
+    \item La réutilisation du même jeu de test pour
+    les expériences E1 à E6.
+    \item L'absence de validation clinique.
+\end{itemize}
+
+\subsection{Perspectives}
+
+Des travaux futurs pourraient étudier les modèles
+de diffusion, des résolutions plus élevées et
+des méthodes d'augmentation plus sélectives.
+Il serait également pertinent de répéter les
+expériences avec plusieurs graines aléatoires
+afin de mesurer la variabilité des résultats.
+
+\section{Conclusion}
+
+Le projet MedGen AI étudie la génération conditionnelle
+d'images dermoscopiques à l'aide d'un CVAE et d'un cGAN.
+
+L'approche proposée associe la génération d'images,
+la classification par CNN, l'analyse de mémorisation
+et l'évaluation TSTR.
+
+\textbf{Bilan expérimental :}
+les images synthétiques améliorent la détection du
+dermatofibrome, dont le rappel passe de 0\,\% à 17,39\,\%
+avec le CVAE et à 4,35\,\% avec le cGAN. Elles réduisent
+toutefois le Macro-F1 et la balanced accuracy. Le CVAE est
+le plus utile des deux modèles génératifs pour cette classe,
+mais l'augmentation classique obtient les meilleurs résultats
+globaux.
+
+La réponse à la problématique est donc nuancée : la génération
+conditionnelle aide à reconnaître une classe rare, sans copie
+exacte détectée, mais elle n'a pas surpassé une augmentation
+classique plus simple dans ce protocole.
+
+La contribution principale du projet réside dans
+l'évaluation conjointe de la qualité des images
+et de leur utilité pour une tâche de classification.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{medmnist}
+J. Yang et al.,
+\textit{MedMNIST v2 -- A large-scale lightweight
+benchmark for 2D and 3D biomedical image classification},
+Scientific Data, 2023.
+
+\bibitem{ham10000}
+P. Tschandl, C. Rosendahl et H. Kittler,
+\textit{The HAM10000 dataset},
+Scientific Data, 2018.
+
+\bibitem{vae}
+D. P. Kingma et M. Welling,
+\textit{Auto-Encoding Variational Bayes},
+ICLR, 2014.
+
+\bibitem{cvae}
+K. Sohn, H. Lee et X. Yan,
+\textit{Learning Structured Output Representation
+using Deep Conditional Generative Models},
+NeurIPS, 2015.
+
+\bibitem{gan}
+I. Goodfellow et al.,
+\textit{Generative Adversarial Nets},
+NeurIPS, 2014.
+
+\bibitem{cgan}
+M. Mirza et S. Osindero,
+\textit{Conditional Generative Adversarial Nets},
+arXiv:1411.1784, 2014.
+
+\end{thebibliography}
+
+\end{document}
